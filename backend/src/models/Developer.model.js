@@ -35,16 +35,14 @@ const developerSchema = new mongoose.Schema(
 );
 
 developerSchema.pre("save", async function (next) {
-  if (!this.isModified("password")) return next();
+  if (!this.isModified("password")) return;
   this.password = await bcrypt.hash(this.password, 12);
-  next();
 });
 
 developerSchema.pre("save", function (next) {
   if (!this.apiKey) {
     this.apiKey = generateApiKey();
   }
-  next();
 });
 
 developerSchema.methods.comparePassword = async function (candidatePassword) {
