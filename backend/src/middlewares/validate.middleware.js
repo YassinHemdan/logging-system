@@ -1,0 +1,13 @@
+const { validationResult } = require("express-validator");
+const { sendError } = require("../utils/response.util");
+
+const validate = (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    const firstError = errors.array()[0].msg;
+    return sendError(res, 422, firstError);
+  }
+  next();
+};
+
+module.exports = { validate };
