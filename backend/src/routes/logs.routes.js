@@ -1,9 +1,9 @@
 const express = require("express");
 const { body } = require("express-validator");
 const { getLogs, postLog } = require("../controllers/logs.controller");
-const { protect } = require("../middleware/auth.middleware");
-const { validateApiKey } = require("../middleware/apiKey.middleware");
-const { validate } = require("../middleware/validate.middleware");
+const { protect } = require("../middlewares/auth.middleware");
+const { validateApiKey } = require("../middlewares/apiKey.middleware");
+const { validate } = require("../middlewares/validate.middleware");
 
 const router = express.Router({ mergeParams: true });
 

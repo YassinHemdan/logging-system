@@ -6,8 +6,8 @@ const {
   createApplication,
   deleteApplication,
 } = require("../controllers/applications.controller");
-const { protect } = require("../middleware/auth.middleware");
-const { validate } = require("../middleware/validate.middleware");
+const { protect } = require("../middlewares/auth.middleware");
+const { validate } = require("../middlewares/validate.middleware");
 
 const router = express.Router();
 
